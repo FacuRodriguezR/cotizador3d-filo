@@ -1,0 +1,175 @@
+<div class="min-h-screen bg-gray-100 p-4 md:p-8 font-sans antialiased text-gray-900">
+
+  <header class="flex gap-10 mb-10 border-b pb-4 border-gray-200 items-center">
+    <!-- <img src="assets/icons/filo3d.svg" alt="" class="w-25"> -->
+    <h1 class="text-3xl font-extrabold text-blue-900 trackin-tight">Cotizá tu pieza</h1>
+    <p class="text-gray-600 mt-1">Ingresa los datos de tu pieza y ajusta tus costos fijos para obtener el precio final.</p>
+  </header>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+    <div class="lg:col-span-2 space-y-8">
+
+      <section class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+        <div class="flex items-center gap-3 mb-6 border-b pb-4 border-gray-100">
+          <div class="bg-blue-100 text-blue-700 p-3 rounded-full">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+          </div>
+          <h2 class="text-2xl font-bold text-gray-800">Parámetros Globales y Costos Fijos</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
+          <div class="flex flex-col gap-1.5">
+            <label class="font-medium text-gray-700 text-sm">Costo Energía ($/kW/hr)</label>
+            <div class="relative">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">$</span>
+              <input type="number" [value]="config().costoEnergiaKwh" (input)="updateConfig('costoEnergiaKwh', $event)"
+                     class="pl-8 pr-4 py-2.5 border border-gray-300 rounded-xl w-full focus:ring-2 focus:ring-blue-200 focus:border-blue-400 transition">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label class="font-medium text-gray-700 text-sm">Consumo de Impresora (W)</label>
+            <div class="relative">
+              <input type="number" [value]="config().consumoW" (input)="updateConfig('consumoW', $event)"
+                     class="pr-12 pl-4 py-2.5 border border-gray-300 rounded-xl w-full focus:ring-2 focus:ring-blue-200 focus:border-blue-400 transition">
+              <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 font-mono text-sm">W</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label class="font-medium text-gray-700 text-sm">Costo del Filamento ($/Kg)</label>
+            <div class="relative">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">$</span>
+              <input type="number" [value]="config().costoFilamentoKg" (input)="updateConfig('costoFilamentoKg', $event)"
+                     class="pl-8 pr-4 py-2.5 border border-gray-300 rounded-xl w-full focus:ring-2 focus:ring-blue-200 focus:border-blue-400 transition">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label class="font-medium text-gray-700 text-sm">Porcentaje de Ganancia (%)</label>
+            <div class="relative">
+              <input type="number" [value]="config().gananciaPorcentaje" (input)="updateConfig('gananciaPorcentaje', $event)"
+                     class="pr-12 pl-4 py-2.5 border border-gray-300 rounded-xl w-full focus:ring-2 focus:ring-blue-200 focus:border-blue-400 transition">
+              <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 font-mono text-sm">%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+        <div class="flex items-center gap-3 mb-6 border-b pb-4 border-gray-100">
+          <div class="bg-green-100 text-green-700 p-3 rounded-full">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+          </div>
+          <h2 class="text-2xl font-bold text-gray-800">Datos de la Pieza a Imprimir</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
+          <div class="flex flex-col gap-1.5 md:col-span-2">
+            <label class="font-medium text-gray-700 text-sm mb-1">Tiempo de Impresión (reportado por máquina)</label>
+            <div class="flex gap-4 items-center bg-gray-50 p-4 rounded-xl border border-gray-200">
+              <div class="flex-1 relative">
+                <input type="number" [value]="timeHours()" (input)="onTimeChange('h', +$any($event.target).value)"
+                       placeholder="0" min="0"
+                       class="pr-12 pl-4 py-2.5 border border-gray-300 rounded-xl w-full focus:ring-2 focus:ring-green-200 focus:border-green-400 transition text-lg font-semibold">
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 font-medium">hr</span>
+              </div>
+              <div class="text-2xl font-bold text-gray-300">:</div>
+              <div class="flex-1 relative">
+                <input type="number" [value]="timeMinutes()" (input)="onTimeChange('m', +$any($event.target).value)"
+                       placeholder="00" min="0" max="59"
+                       class="pr-12 pl-4 py-2.5 border border-gray-300 rounded-xl w-full focus:ring-2 focus:ring-green-200 focus:border-green-400 transition text-lg font-semibold">
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 font-medium">min</span>
+              </div>
+              <div class="text-xs text-gray-500 ml-2">Total: <span class="font-mono">{{ pieza().tiempoImpresionMin }} min</span></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label class="font-medium text-gray-700 text-sm">Cantidad de Filamento (g)</label>
+            <div class="relative">
+              <input type="number" [value]="pieza().pesoGramos" (input)="updatePieza('pesoGramos', $event)"
+                     class="pr-12 pl-4 py-2.5 border border-gray-300 rounded-xl w-full focus:ring-2 focus:ring-green-200 focus:border-green-400 transition">
+              <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 font-mono text-sm">g</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label class="font-medium text-gray-700 text-sm">Tiempo Hombre (Post-procesado/Setup en min)</label>
+            <div class="relative">
+              <input type="number" [value]="pieza().tiempoHombreMin" (input)="updatePieza('tiempoHombreMin', $event)"
+                     class="pr-16 pl-4 py-2.5 border border-gray-300 rounded-xl w-full focus:ring-2 focus:ring-green-200 focus:border-green-400 transition">
+              <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 font-mono text-sm">mins</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label class="font-medium text-gray-700 text-sm">Costos Extras (Pernos, pintura, etc.)</label>
+            <div class="relative">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">$</span>
+              <input type="number" [value]="pieza().costoExtra" (input)="updatePieza('costoExtra', $event)"
+                     class="pl-8 pr-4 py-2.5 border border-gray-300 rounded-xl w-full focus:ring-2 focus:ring-green-200 focus:border-green-400 transition">
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="lg:col-span-1">
+      <aside class="bg-white p-8 rounded-3xl shadow-xl border-4 border-blue-50 lg:sticky lg:top-8">
+        <h3 class="text-xl font-bold text-gray-800 mb-6 pb-2 border-b-2 border-dashed border-gray-100">Desglose Final de Cotización</h3>
+
+        <div class="space-y-4 mb-8 text-sm">
+          <div class="flex justify-between items-center bg-gray-50 p-3 rounded-lg">
+            <span class="text-gray-600">Costo Energía:</span>
+            <span class="font-semibold font-mono text-gray-950">{{ costoEnergia() | currency:'USD':'symbol-narrow':'1.2-2' }}</span>
+          </div>
+          <div class="flex justify-between items-center bg-gray-50 p-3 rounded-lg">
+            <span class="text-gray-600">Depreciación Máquina:</span>
+            <span class="font-semibold font-mono text-gray-950">{{ depreciacion() | currency:'USD':'symbol-narrow':'1.2-2' }}</span>
+          </div>
+          <div class="flex justify-between items-center bg-gray-50 p-3 rounded-lg">
+            <span class="text-gray-600">Costo Material ({{ pieza().pesoGramos }}g):</span>
+            <span class="font-semibold font-mono text-gray-950">{{ costoFilamento() | currency:'USD':'symbol-narrow':'1.2-2' }}</span>
+          </div>
+          <div class="flex justify-between items-center bg-gray-50 p-3 rounded-lg border-b border-gray-200 pb-4">
+            <span class="text-gray-600">Costo Laboral ({{ pieza().tiempoHombreMin }} min):</span>
+            <span class="font-semibold font-mono text-gray-950">{{ costoLaboral() | currency:'USD':'symbol-narrow':'1.2-2' }}</span>
+          </div>
+
+          <div class="flex justify-between items-center pt-2 text-gray-800">
+            <span class="font-medium">Total Costos Operativos:</span>
+            <span class="font-bold font-mono text-base">{{ totalCostos() | currency:'USD':'symbol-narrow':'1.2-2' }}</span>
+          </div>
+
+          <div class="flex justify-between items-center text-green-700 bg-green-50 p-3 rounded-xl border border-green-100">
+            <span class="font-medium">Tu Ganancia ({{ config().gananciaPorcentaje }}%):</span>
+            <span class="font-extrabold font-mono text-lg">{{ ganancia() | currency:'USD':'symbol-narrow':'1.2-2' }}</span>
+          </div>
+
+          <div class="flex justify-between items-center text-gray-600 text-xs px-3">
+            <span>(+) Costos Extras Fijos:</span>
+            <span class="font-mono">{{ pieza().costoExtra | currency:'USD':'symbol-narrow':'1.2-2' }}</span>
+          </div>
+        </div>
+
+        <div class="bg-blue-900 text-white p-6 rounded-2xl shadow-inner text-center">
+          <p class="text-blue-200 uppercase text-xs font-bold tracking-widest mb-1">Precio Sugerido al Cliente</p>
+          <p class="text-5xl font-extrabold font-mono tracking-tight">{{ precioFinal() | currency:'USD':'symbol-narrow':'1.2-2' }}</p>
+          <p class="text-blue-300 text-xs mt-2">*Impuestos no incluidos.</p>
+        </div>
+
+        <button class="w-full mt-6 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-xl transition duration-150 shadow flex items-center justify-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+          Generar PDF / Imprimir
+        </button>
+      </aside>
+    </div>
+
+  </div>
+
+  <footer class="mt-16 pt-8 border-t border-gray-200 text-center text-gray-500 text-sm">
+    <p>&copy; 2024 Cotizador3D Pro. Desarrollado para Facundo Rodriguez.</p>
+  </footer>
+</div>
