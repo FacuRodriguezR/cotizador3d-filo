@@ -1,3 +1,100 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --negro: #000;
+  --panel: #141210;
+  --borde: #4a423b;
+  --texto: #fff;
+  --suave: #b8aea5;
+  --naranja: #f26b0f;
+  --margen: max(5vw, 16px);
+}
+
+body { background: var(--negro); color: var(--texto); font: 400 17px/1.5 Jost, Futura, "Century Gothic", sans-serif; }
+h1 { font-size: clamp(32px, 4vw, 48px); line-height: 1.05; font-weight: 500; letter-spacing: -.02em; }
+:focus-visible { outline: 2px solid var(--naranja); outline-offset: 3px; }
+.resultado :focus-visible { outline-color: #000; }
+
+.barra, .pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 12px var(--margen); }
+.barra nav { display: flex; gap: 24px; }
+.pie { color: var(--suave); font-size: 15px; }
+.marca { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 600; }
+.marca svg { height: 34px; fill: var(--naranja); }
+.enlace { display: inline-flex; align-items: center; min-height: 44px; color: var(--suave); cursor: pointer; }
+.enlace:hover { color: var(--naranja); }
+.enlace:disabled { opacity: .35; cursor: default; }
+
+.campo { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 8px; font-size: 16px; min-width: 0; }
+.campo small { color: var(--suave); font-size: 14px; }
+.campo input, .campo select { grid-column: 1 / -1; width: 100%; min-width: 0; min-height: 50px; margin-top: 4px; padding: 8px 14px; background: var(--panel); border: 1px solid var(--borde); border-radius: 4px; font-size: 18px; color: var(--texto); }
+.campo input:hover, .campo select:hover { border-color: var(--suave); }
+.campo input:focus, .campo select:focus { outline: 2px solid var(--naranja); outline-offset: 0; border-color: transparent; }
+
+.boton { min-height: 50px; padding: 10px 22px; border-radius: 4px; border: 2px solid transparent; background: #000; color: #fff; font-weight: 500; cursor: pointer; }
+.boton:hover:not(:disabled) { background: #2b2420; }
+.boton:disabled { opacity: .45; cursor: default; }
+.boton.linea { background: transparent; border-color: currentColor; color: inherit; }
+.boton.naranja { background: var(--naranja); color: #000; }
+.boton.naranja:hover:not(:disabled) { background: #ff8a3a; }
+.error { color: #ff9c8f; }
+
+.cotizador { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); min-height: calc(100svh - 136px); }
+.datos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; align-content: center; padding: 24px clamp(20px, 4vw, 64px) 32px var(--margen); }
+.datos h1, .datos .ancho { grid-column: 1 / -1; }
+.datos h1 { margin-bottom: 8px; }
+.carga { display: grid; gap: 12px; min-width: 0; }
+.soltar { display: grid; place-items: center; gap: 2px; padding: 16px; border: 2px dashed var(--borde); border-radius: 4px; text-align: center; cursor: pointer; }
+.soltar:hover, .soltar.activo, .soltar:focus-within { border-color: var(--naranja); }
+.soltar.activo { background: #2a1607; }
+.soltar small { color: var(--suave); font-size: 14px; }
+.link { display: flex; gap: 10px; }
+.link input { flex: 1; min-width: 0; min-height: 50px; padding: 8px 14px; background: var(--panel); border: 1px solid var(--borde); border-radius: 4px; }
+.ok { font-weight: 600; color: var(--naranja); }
+.aviso { color: var(--suave); font-size: 15px; }
+.resultado { display: flex; flex-direction: column; justify-content: center; gap: 20px; padding: 32px var(--margen) 32px clamp(20px, 4vw, 64px); background: var(--naranja); color: #000; }
+.pieza-f { width: 100%; height: clamp(150px, 30vh, 280px); }
+.cama { stroke: #000; stroke-width: 4; }
+.boquilla { fill: #000; }
+.capas { animation: imprimir 2.4s steps(31) both; }
+@keyframes imprimir { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+.total strong { display: block; font-size: clamp(48px, 7vw, 92px); line-height: 1; font-weight: 600; letter-spacing: -.03em; overflow-wrap: anywhere; }
+.total .viejo { opacity: .5; }
+.acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+.acciones .boton { flex: 1 1 200px; }
+.desglose, .ticket dl { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; }
+.desglose { padding-top: 16px; border-top: 2px solid #000; font-size: 16px; }
+.desglose dd, .ticket dd { text-align: right; font-variant-numeric: tabular-nums; }
+.suma { font-weight: 600; }
+
+.login { max-width: 420px; margin: 8vh auto; padding: 0 16px; }
+.login form { display: grid; gap: 18px; margin-top: 28px; }
+.panel { max-width: 1040px; margin: 0 auto; padding: 24px 16px 0; }
+.panel fieldset { margin-top: 36px; min-width: 0; }
+.panel legend { margin-bottom: 14px; font-size: 22px; font-weight: 500; color: var(--naranja); }
+.grilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px 20px; }
+.material { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; gap: 16px; align-items: end; margin-bottom: 14px; }
+.guardar { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 36px; padding: 14px 0; background: #000; border-top: 1px solid var(--borde); }
+
+.ticket { display: none; }
+
+@media (max-width: 800px) {
+  .cotizador { grid-template-columns: minmax(0, 1fr); }
+  .datos { padding-inline: var(--margen); }
+  .resultado { position: sticky; bottom: 0; gap: 12px; padding: 14px var(--margen); max-height: 60svh; overflow-y: auto; }
+  .pieza-f { display: none; }
+  .total strong { font-size: 40px; }
+  .acciones .boton { flex: 1 1 130px; padding: 8px 10px; line-height: 1.15; }
+}
+@media (max-width: 800px) and (max-height: 500px) { .resultado { position: static; max-height: none; } }
+@media (max-width: 800px) { .resultado:has(.desglose) { position: static; max-height: none; } }
+@media (max-width: 520px) { .material { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .material .enlace { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { .capas { animation: none; } }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; color: #000; }
+  .ticket { display: grid; gap: 16px; max-width: 80mm; }
+  .ticket h2 { font-size: 28px; font-weight: 600; }
+  .ticket .suma { font-size: 20px; padding-top: 8px; }
+}

@@ -7,6 +7,10 @@ export const routes: Routes = [
   component: Calculator
 },
 {
+  path: 'admin',
+  loadComponent: () => import('./pages/admin/admin').then((m) => m.Admin)
+},
+{
   path: '**',
   redirectTo: 'calculator'
 }

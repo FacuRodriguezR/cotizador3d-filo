@@ -1,0 +1,72 @@
+<header class="barra">
+  <a class="marca" routerLink="/calculator" aria-label="FILO 3D, volver al cotizador">
+    <svg viewBox="0 0 58 74" aria-hidden="true"><path d="M0 0h38v8H8v24h29v8H8v34H0z M40 32h18l-9 13z" /></svg>
+    FILO 3D
+  </a>
+  <nav>
+    <a class="enlace" routerLink="/calculator">Cotizador</a>
+    @if (vista() === 'panel') { <button class="enlace" type="button" (click)="salir()">Cerrar sesión</button> }
+  </nav>
+</header>
+
+@if (vista() === 'login') {
+  <main class="login">
+    <h1>Entrar a administrar</h1>
+    <form (submit)="entrar($event, usuario.value, clave.value)">
+      <label class="campo">Usuario <input #usuario name="usuario" autocomplete="username" autocapitalize="none" required /></label>
+      <label class="campo">Contraseña <input #clave name="clave" type="password" autocomplete="current-password" required /></label>
+      @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+      <button class="boton naranja" [disabled]="ocupado()">Entrar</button>
+    </form>
+  </main>
+}
+
+@if (vista() === 'panel' && config(); as c) {
+  <main class="panel">
+    <h1>Parámetros del cotizador</h1>
+    <form (submit)="guardar($event)">
+      <fieldset>
+        <legend>Materiales</legend>
+        @for (m of c.materiales; track m.id) {
+          <div class="material">
+            <label class="campo">Nombre
+              <input required maxlength="60" placeholder="Ej. PETG" [value]="m.nombre" (input)="setMaterial(m.id, { nombre: $any($event.target).value })" />
+            </label>
+            <label class="campo">Precio <small>$ por kg</small>
+              <input type="number" required min="0" step="any" [value]="m.precioKg" (input)="setMaterial(m.id, { precioKg: $any($event.target).valueAsNumber })" />
+            </label>
+            <button class="enlace" type="button" [disabled]="c.materiales.length === 1" [attr.aria-label]="'Quitar ' + m.nombre" (click)="quitarMaterial(m.id)">Quitar</button>
+          </div>
+        }
+        <button class="boton linea" type="button" (click)="agregarMaterial()">Agregar material</button>
+      </fieldset>
+
+      @for (g of grupos; track g.titulo) {
+        <fieldset>
+          <legend>{{ g.titulo }}</legend>
+          <div class="grilla">
+            @for (f of g.campos; track f.key) {
+              <label class="campo">{{ f.label }} <small>{{ f.unidad }}</small>
+                <input type="number" required step="any" [min]="f.min ?? 0" [value]="c[f.key]" (input)="set(f.key, $event)" />
+              </label>
+            }
+          </div>
+        </fieldset>
+      }
+
+      <fieldset>
+        <legend>Contacto</legend>
+        <div class="grilla">
+          <label class="campo">WhatsApp <small>con código de país, solo números</small>
+            <input inputmode="tel" maxlength="15" [value]="c.whatsapp" (input)="setWhatsapp($event)" />
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="guardar">
+        <p role="status" [class.error]="error()">{{ error() || (guardado() ? 'Guardado. El cotizador ya usa estos valores.' : cambios() ? 'Hay cambios sin guardar.' : '') }}</p>
+        <button class="boton naranja" [disabled]="ocupado() || !cambios()">Guardar cambios</button>
+      </div>
+    </form>
+  </main>
+}
