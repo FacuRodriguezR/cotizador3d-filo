@@ -29,8 +29,11 @@ api.get('/config', (req, res) => {
 });
 
 api.post('/quote', (req, res) => {
-  const { precio, desglose } = cotizar(parsePieza(req.body), loadConfig());
-  const quote: Quote = isAdmin(req) ? { precio, desglose } : { precio };
+  const admin = isAdmin(req);
+  const pieza = parsePieza(req.body);
+  // El precio por mayor lo decide el dueño, no el visitante.
+  const { precio, desglose } = cotizar({ ...pieza, porMayor: admin && pieza.porMayor }, loadConfig());
+  const quote: Quote = admin ? { precio, desglose } : { precio };
   res.json(quote);
 });
 

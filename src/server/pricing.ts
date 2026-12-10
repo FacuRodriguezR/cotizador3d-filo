@@ -9,6 +9,7 @@ export const DEFAULT_CONFIG: CalculatorConfig = {
   mermaPorcentaje: 1,
   riesgoPorcentaje: 5,
   gananciaPorcentaje: 200,
+  descuentoMayorista: 30,
   precioMinimo: 0,
   redondeo: 1,
   whatsapp: '5492612532716',
@@ -29,7 +30,10 @@ export function cotizar(pieza: PartDetails, config: CalculatorConfig): Required<
   const merma = subtotal * (config.mermaPorcentaje / 100);
   const riesgo = (subtotal + merma) * (config.riesgoPorcentaje / 100);
   const totalCostos = subtotal + merma + riesgo;
-  const ganancia = totalCostos * (config.gananciaPorcentaje / 100);
+  const gananciaPorcentaje = pieza.porMayor
+    ? Math.max(config.gananciaPorcentaje - config.descuentoMayorista, 0)
+    : config.gananciaPorcentaje;
+  const ganancia = totalCostos * (gananciaPorcentaje / 100);
   const extras = pieza.costoExtra * n;
 
   const bruto = Math.max(totalCostos + ganancia + extras, config.precioMinimo);
@@ -41,6 +45,7 @@ export function cotizar(pieza: PartDetails, config: CalculatorConfig): Required<
     mermaYRiesgo: merma + riesgo,
     totalCostos,
     ganancia,
+    gananciaPorcentaje,
     extras,
   };
   return { precio: redondearArriba(bruto, config.redondeo), desglose };
@@ -86,6 +91,7 @@ export function parsePieza(body: unknown): PartDetails {
     pesoGramos: num(raw, 'pesoGramos', 0, 1e6),
     tiempoHombreMin: num(raw, 'tiempoHombreMin', 0, 1e6),
     costoExtra: num(raw, 'costoExtra', 0, 1e9),
+    porMayor: raw['porMayor'] === true,
   };
 }
 
@@ -119,6 +125,7 @@ export function parseConfig(body: unknown): CalculatorConfig {
     mermaPorcentaje: num(raw, 'mermaPorcentaje', 0, 1000),
     riesgoPorcentaje: num(raw, 'riesgoPorcentaje', 0, 1000),
     gananciaPorcentaje: num(raw, 'gananciaPorcentaje', 0, 10000),
+    descuentoMayorista: num(raw, 'descuentoMayorista', 0, 10000),
     precioMinimo: num(raw, 'precioMinimo', 0, 1e9),
     redondeo: num(raw, 'redondeo', 1, 1e6),
     whatsapp,

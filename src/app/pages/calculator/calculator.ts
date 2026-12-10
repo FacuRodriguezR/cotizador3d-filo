@@ -26,6 +26,7 @@ export class Calculator {
   readonly minutos = signal(0);
   readonly campos = signal({ cantidad: 1, pesoGramos: 94, tiempoHombreMin: 0, costoExtra: 200 });
   readonly materialId = signal('');
+  readonly porMayor = signal(false);
 
   readonly hoy = signal('');
   readonly materialNombre = computed(
@@ -45,6 +46,7 @@ export class Calculator {
     ...this.campos(),
     nombre: '',
     materialId: this.materialId(),
+    porMayor: this.porMayor(),
     tiempoImpresionMin: this.horas() * 60 + this.minutos(),
   }));
 

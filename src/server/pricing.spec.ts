@@ -8,6 +8,7 @@ const pieza = {
   pesoGramos: 94,
   tiempoHombreMin: 0,
   costoExtra: 200,
+  porMayor: false,
 };
 
 describe('cotizar', () => {
@@ -22,6 +23,14 @@ describe('cotizar', () => {
     expect(cotizar({ ...pieza, cantidad: 2 }, DEFAULT_CONFIG).precio).toBe(15105);
     expect(cotizar(pieza, { ...DEFAULT_CONFIG, redondeo: 100 }).precio).toBe(7600);
     expect(cotizar(pieza, { ...DEFAULT_CONFIG, precioMinimo: 9000 }).precio).toBe(9000);
+  });
+
+  it('por mayor resta puntos a la ganancia, sin bajar de 0', () => {
+    const q = cotizar({ ...pieza, porMayor: true }, DEFAULT_CONFIG);
+    expect(q.desglose.gananciaPorcentaje).toBe(170);
+    expect(q.precio).toBe(6818); // 2450,8155 x 2,7 + 200 = 6817,20
+    const sinMargen = cotizar({ ...pieza, porMayor: true }, { ...DEFAULT_CONFIG, gananciaPorcentaje: 20 });
+    expect(sinMargen.desglose.ganancia).toBe(0);
   });
 
   it('usa el precio del material elegido', () => {

@@ -14,6 +14,8 @@ export interface CalculatorConfig {
   mermaPorcentaje: number;
   riesgoPorcentaje: number;
   gananciaPorcentaje: number;
+  /** Puntos que se le restan a la ganancia en ventas por mayor (200% - 30 = 170%). */
+  descuentoMayorista: number;
   precioMinimo: number;
   /** El precio se redondea hacia arriba a este múltiplo. */
   redondeo: number;
@@ -29,6 +31,7 @@ export interface PartDetails {
   pesoGramos: number;
   tiempoHombreMin: number;
   costoExtra: number;
+  porMayor: boolean;
 }
 
 /** Costos de todo el pedido (ya multiplicados por la cantidad). */
@@ -40,6 +43,7 @@ export interface Breakdown {
   mermaYRiesgo: number;
   totalCostos: number;
   ganancia: number;
+  gananciaPorcentaje: number;
   extras: number;
 }
 

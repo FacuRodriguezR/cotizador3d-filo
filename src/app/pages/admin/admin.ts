@@ -44,6 +44,7 @@ export class Admin {
       titulo: 'Precio de venta',
       campos: [
         { key: 'gananciaPorcentaje', label: 'Ganancia', unidad: '% sobre el costo' },
+        { key: 'descuentoMayorista', label: 'Por mayor, restar a la ganancia', unidad: 'puntos de %' },
         { key: 'precioMinimo', label: 'Precio mínimo del pedido', unidad: '$' },
         { key: 'redondeo', label: 'Redondear para arriba de a', unidad: '$', min: 1 },
       ],

@@ -70,6 +70,13 @@
     <label class="campo ancho">Otros gastos por unidad <small>$ lija, pintura, insumos</small>
       <input type="number" inputmode="decimal" min="0" [value]="campos().costoExtra" (input)="setCampo('costoExtra', $event)" />
     </label>
+
+    @if (config()?.admin) {
+      <label class="tilde ancho">
+        <input type="checkbox" [checked]="porMayor()" (change)="porMayor.set($any($event.target).checked)" />
+        Venta por mayor
+      </label>
+    }
   </section>
 
   <aside class="resultado">
@@ -106,7 +113,7 @@
         <dt>Merma y riesgo</dt><dd>{{ d.mermaYRiesgo | currency: 'ARS' : 'symbol-narrow' : '1.0-0' }}</dd>
         <dt class="suma">Costo total</dt><dd class="suma">{{ d.totalCostos | currency: 'ARS' : 'symbol-narrow' : '1.0-0' }}</dd>
         <dt>Otros gastos</dt><dd>{{ d.extras | currency: 'ARS' : 'symbol-narrow' : '1.0-0' }}</dd>
-        <dt>Ganancia</dt><dd>{{ d.ganancia | currency: 'ARS' : 'symbol-narrow' : '1.0-0' }}</dd>
+        <dt>Ganancia ({{ d.gananciaPorcentaje }}%)</dt><dd>{{ d.ganancia | currency: 'ARS' : 'symbol-narrow' : '1.0-0' }}</dd>
       </dl>
     }
   </aside>
